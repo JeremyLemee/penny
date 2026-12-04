@@ -14,7 +14,9 @@ export async function connect(issuer: string) {
       return await login({
         oidcIssuer: issuer,
         clientId: clientId,
-        redirectUrl: document.location.origin,
+        redirectUrl: process.env.NEXT_PUBLIC_BASE_PATH
+          ? new URL(process.env.NEXT_PUBLIC_BASE_PATH + "/", document.location.origin).href
+          : document.location.origin,
       });
     }
   } catch (e) {
@@ -34,7 +36,7 @@ export function getClientIdFor(issuer: string): string | null {
       )
     ) {
       const clientIdUrl = new URL(process.env.NEXT_PUBLIC_APP_URL);
-      clientIdUrl.pathname = "/clientid.json";
+      clientIdUrl.pathname = clientIdUrl.pathname.replace(/\/?$/, "/") + "clientid.json";
       return clientIdUrl.href;
     }
   }

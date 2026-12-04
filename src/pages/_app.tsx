@@ -41,6 +41,14 @@ export const MyApp: FC<AppProps> = ({ Component, pageProps }) => {
   >(null);
   const router = useRouter();
 
+  function restoreRoute(url: string) {
+    const target = new URL(url, window.location.href);
+    if (target.origin !== window.location.origin) return;
+    const base = router.basePath;
+    if (base && target.pathname !== base && !target.pathname.startsWith(base + "/")) return;
+    router.replace((target.pathname.slice(base.length) || "/") + target.search + target.hash);
+  }
+
   useEffect(() => {
     setSessionInfo(undefined);
     handleIncomingRedirect({
@@ -55,7 +63,7 @@ export const MyApp: FC<AppProps> = ({ Component, pageProps }) => {
         const redirectUrl = storage.getItem("redirect-url");
         if (typeof redirectUrl === "string") {
           storage.removeItem("redirect-url");
-          router.replace(redirectUrl);
+          restoreRoute(redirectUrl);
         }
       } else {
         setSessionInfo(null);
@@ -64,7 +72,7 @@ export const MyApp: FC<AppProps> = ({ Component, pageProps }) => {
     const { events } = getDefaultSession();
     const logoutListener = () => setSessionInfo(null);
     const sessionRestoreListener = (currentUrl: string) => {
-      router.replace(currentUrl);
+      restoreRoute(currentUrl);
     };
     events.on(EVENTS.LOGOUT, logoutListener);
     events.on(EVENTS.SESSION_RESTORED, sessionRestoreListener);

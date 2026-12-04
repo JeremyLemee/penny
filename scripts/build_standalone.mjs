@@ -35,11 +35,16 @@ let error = "";
 // Create a client ID
 if (process.env.NEXT_PUBLIC_APP_URL) {
   const clientIdUrl = new URL(process.env.NEXT_PUBLIC_APP_URL);
-  clientIdUrl.pathname = "/clientid.json";
+  const appUrl = new URL(clientIdUrl.href);
+  appUrl.pathname = appUrl.pathname.replace(/\/?$/, "/");
+  clientIdUrl.pathname = appUrl.pathname + "clientid.json";
   const clientId = {
     "@context": "https://www.w3.org/ns/solid/oidc-context.jsonld",
     client_id: clientIdUrl.href,
-    redirect_uris: [clientIdUrl.origin, clientIdUrl.origin + "/"],
+    redirect_uris:
+      appUrl.pathname === "/"
+        ? [appUrl.origin, appUrl.href]
+        : [appUrl.href],
     client_name: "Penny",
     token_endpoint_auth_method: "none",
     grant_types: ["refresh_token", "authorization_code"],

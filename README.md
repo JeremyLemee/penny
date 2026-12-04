@@ -60,3 +60,16 @@ copy of the code.
     npm start
 
 Open `http://localhost:3000` to preview the static export from `out/`.
+
+### GitHub Pages (manual deployment)
+
+Build and publish the standalone application from the repository root (Bash):
+
+```bash
+npm ci
+NEXT_PUBLIC_BASE_PATH=/penny NEXT_PUBLIC_APP_URL=https://jeremylemee.github.io/penny/ npm run build:standalone
+touch out/.nojekyll
+npx gh-pages -d out --dotfiles
+```
+
+In repository Settings > Pages, select Deploy from a branch, then `gh-pages` and `/ (root)`. Repeat the build and publish commands after source changes.
