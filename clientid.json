@@ -1,0 +1,17 @@
+{
+  "@context": "https://www.w3.org/ns/solid/oidc-context.jsonld",
+  "client_id": "https://jeremylemee.github.io/penny/clientid.json",
+  "redirect_uris": [
+    "https://jeremylemee.github.io/penny/"
+  ],
+  "client_name": "Penny",
+  "token_endpoint_auth_method": "none",
+  "grant_types": [
+    "refresh_token",
+    "authorization_code"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "scope": "openid webid offline_access"
+}

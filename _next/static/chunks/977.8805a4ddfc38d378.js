@@ -1,0 +1,2 @@
+"use strict";(self.webpackChunk_N_E=self.webpackChunk_N_E||[]).push([[977],{6977:(e,t,a)=>{a.r(t),a.d(t,{NamespaceDatalist:()=>l});var r=a(7876);let n=Array.from(new Set(Object.entries(a(2165)).map(e=>{let[t,a]=e;return Object.entries(a).map(e=>{let[a,r]=e;return[t,a,r]})}).flat())),l=e=>(0,r.jsx)("datalist",{id:e.id,children:n.map(e=>{let[t,a,n]=e;return(0,r.jsx)("option",{value:n,label:"".concat(t,":").concat(a)},t+a+"_knownPredicate")})})}}]);
+//# sourceMappingURL=977.8805a4ddfc38d378.js.map
